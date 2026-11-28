@@ -1,0 +1,57 @@
+
+# Dependencies
+node_modules/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime files
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Build output
+dist/
+build/
+coverage/
+
+# Temporary files
+tmp/
+temp/
+.cache/
+
+# Testing
+.nyc_output/
+
+# IDE & Editor
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Uploads (if locally stored)
+uploads/*
+!uploads/.gitkeep
+
+# PM2
+.pm2/
+
+# Debug
+*.tgz
+*.swp
+*.swo
