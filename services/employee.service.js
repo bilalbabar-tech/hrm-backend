@@ -165,11 +165,10 @@ export const getEmployeeByManager = async (employeeId) => {
   })
     .populate("department")
     .populate("manager")
-    .select("empPrefix name designation status")
+    .select("empPrefix name designation status profilePhotoUrl")
     .lean();
 
   const employeeIds = result.map((emp) => emp._id);
-  console.log("this si employeeIds", employeeIds)
 
   const evaluations = await Evaluation.find({
     employeeId: { $in: employeeIds },
@@ -430,8 +429,7 @@ export const addEvaluation = async (data, eveluatorId, session = false) => {
   // Schedule email in background (no await)
   sendEvaluationEmailInBackground({
     employeeName: employee.name || data.employeeName,
-    // employeeEmail: "bilalbabar.designdistrict@gmail.com",
-    employeeEmail: "m.bilal@praetorian-pk.com",
+    employeeEmail: employee.email,
     managerName: evaluator.name,
   });
 

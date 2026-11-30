@@ -272,7 +272,7 @@ export const sendEvaluationSubmittedEmail = async ({
   const html = template({
     employeeName,
     managerName,
-    evaluationUrl: `http://localhost:5173/employee/my-evaluation`,
+    evaluationUrl: `https://hrm.praetorian-pk.com/employee/my-evaluation`,
   });
 
   const cc = [
@@ -310,8 +310,12 @@ export const sendEvaluationFinalApprovalEmail = async ({
     employeeName,
     employeeEmail,
     managerName,
-    evaluationUrl: `http://localhost:5173/hr/performance-evaluation`,
+    evaluationUrl: `https://hrm.praetorian-pk.com/hr/performance-evaluation`,
   });
+
+  const cc = [
+    process.env.EVALUATION_CC_2,
+  ].filter(Boolean);
 
   return transporter.sendMail({
     from: {
@@ -319,39 +323,44 @@ export const sendEvaluationFinalApprovalEmail = async ({
       address: process.env.EMAIL,
     },
     to: process.env.HR_EMAIL,
+    cc,
     subject: "Evaluation Completed - Final Approval Required",
     html,
   });
 };
 
 export const sendEvaluationApprovedEmail = async ({
-    employeeName,
-    employeeEmail,
+  employeeName,
+  employeeEmail,
 }) => {
-    const templatePath = path.resolve(
-      __dirname,
-      "../templates/evaluation/finalApproved.html"
-    );
+  const templatePath = path.resolve(
+    __dirname,
+    "../templates/evaluation/finalApproved.html"
+  );
 
-    const templateContent = await fs.readFile(templatePath, "utf-8");
+  const templateContent = await fs.readFile(templatePath, "utf-8");
 
-    const template = Handlebars.compile(templateContent);
+  const template = Handlebars.compile(templateContent);
 
-    const html = template({
-        employeeName,
-        evaluationUrl: `http://localhost:5173/employee/my-evaluation`,
-    });
+  const html = template({
+    employeeName,
+    evaluationUrl: `https://hrm.praetorian-pk.com/employee/my-evaluation`,
+  });
 
-    return transporter.sendMail({
-        from: {
-          name: "HR Department",
-          address: process.env.EMAIL,
-        },
-        // to: employeeEmail,
-        to: "m.bilal@praetorian-pk.com",
-        subject: "Your Performance Evaluation Has Been Approved",
-        html,
-    });
+  const cc = [
+    process.env.EVALUATION_CC_2,
+  ].filter(Boolean);
+
+  return transporter.sendMail({
+    from: {
+      name: "HR Department",
+      address: process.env.EMAIL,
+    },
+    to: employeeEmail,
+    cc,
+    subject: "Your Performance Evaluation Has Been Approved",
+    html,
+  });
 };
 
 export default transporter;
