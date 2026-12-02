@@ -50,6 +50,16 @@ const userSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    // userType: {
+    //   type: String,
+    //   enum: ["employee", "client"],
+    //   default: "employee"
+    // },
+    // portalAccess: {
+    //   type: [String],
+    //   enum: ["logistics-portal", "hrm-portal"],
+    //   default: []
+    // },
     lastLoginAt: {
       type: Date,
     },
