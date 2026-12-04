@@ -72,9 +72,8 @@ export const myEvaluation = asyncHandler(async (req, res, next) => {
 }, false);
 
 export const allEvaluation = asyncHandler(async (req, res, next) => {
-  const session = req.session;
-  const { company, station, employeeName } = req.params
-  const result = await employeeService.allEvaluation();
+  const { year, quarter, company, station } = req.query;
+  const result = await employeeService.allEvaluation(year, quarter, company, station);
   Response(res, true, result);
 }, false);
 

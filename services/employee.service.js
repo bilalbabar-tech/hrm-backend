@@ -36,7 +36,7 @@ export const add = async (data, session) => {
     throw new ErrorResponse("This company doesn't exist.", 404);
   }
 
-  if(data.manager == '') {
+  if (data.manager == '') {
     data.manager = null;
   }
 
@@ -407,7 +407,7 @@ export const addEvaluation = async (data, eveluatorId, session = false) => {
   const employeeId = data.employeeId;
 
   const [employee, evaluator] = await Promise.all([
-    Employee.findById(employeeId).select('salaryHistory manager'),
+    Employee.findById(employeeId).select('salaryHistory manager company station'),
     Employee.findById(eveluatorId).select('name')
   ]);
 
@@ -416,25 +416,31 @@ export const addEvaluation = async (data, eveluatorId, session = false) => {
   }
 
   if (!evaluator) {
-    throw new ErrorResponse("You are not line manager of this employee.", 404);
+    throw new ErrorResponse("Your email or ID is not registered on our portal.", 404);
   }
 
   if (employee?.manager.toString() !== data.evaluator) {
     throw new ErrorResponse("You can't evaluate to another team member.", 400);
   }
 
-  const evaluation = new Evaluation(data);
+  const addData = {
+    ...data,
+    company: employee.company,
+    station: employee.station
+  }
+
+  const evaluation = new Evaluation(addData);
   await evaluation.save();
 
   // Schedule email in background (no await)
   sendEvaluationEmailInBackground({
-    employeeName: employee.name || data.employeeName,
+    employeeName: employee.name || addData.employeeName,
     employeeEmail: employee.email,
     managerName: evaluator.name,
   });
 
   return {
-    message: `${data.employeeName} has been created of evaluation form.`,
+    message: `${addData.employeeName}'s evaluation form has been successfully submitted.`,
     evaluation
   }
 };
@@ -454,8 +460,16 @@ export const myEvaluation = async (employeeId, year, quarter, session = false) =
   return evaluation;
 };
 
-export const allEvaluation = async () => {
-  const evaluation = await Evaluation.find()
+export const allEvaluation = async (year, quarter, company, station) => {
+  const filter = {
+    year,
+    quarter,
+  };
+
+  if (company) filter.company = company;
+  if (station) filter.station = station;
+
+  const evaluation = await Evaluation.find(filter)
     // .select('_id employeeResponse year quarter status submittedAt')
     .populate('department')
     .populate('evaluator')
@@ -489,15 +503,13 @@ export const myEvaluationUpdate = async (data, session = false) => {
       runValidators: true,
       ...(session && { session }),
     }
-  )  
+  )
     .populate("employeeId", "name email")
     .populate("evaluator", "name");
 
   if (!evaluation) {
     throw new ErrorResponse("Evaluation not found.", 404);
   }
-
-  console.log("this is evaluation", evaluation)
 
   sendFinalApprovalEmailInBackground({
     employeeName: evaluation.employeeId.name,
@@ -624,8 +636,8 @@ export const updateProfilePhoto = async (employeeId, media, userId) => {
   const previousProfilePhoto = employee.profilePhotoUrl;
 
   // try {
-    employee.profilePhotoUrl = newProfilePhoto;
-    await employee.save();
+  employee.profilePhotoUrl = newProfilePhoto;
+  await employee.save();
   // } catch (error) {
   //   await deleteFromCloudinary(
   //     newProfilePhoto.publicId,

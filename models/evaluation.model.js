@@ -136,6 +136,16 @@ const evaluationSchema = new Schema(
             ref: "Employee",
             required: true,
         },
+        company: {
+            type: Schema.Types.ObjectId,
+            ref: "Company",
+            required: true,
+        },
+        station: {
+            type: Schema.Types.ObjectId,
+            ref: "Station",
+            required: true,
+        },
         department: {
             type: Schema.Types.ObjectId,
             ref: "Department",
