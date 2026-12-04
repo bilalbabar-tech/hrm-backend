@@ -1,5 +1,6 @@
 import cloudinary from "../config/cloudinary.js";
 import { MEDIA_TYPES } from "../config/media.config.js";
+import path from "path";
 
 const getResourceType = (mimetype) => {
 
@@ -13,14 +14,36 @@ const getResourceType = (mimetype) => {
     throw new Error("Unsupported media type");
 };
 
-const getFileName = (file) => {
-    const extension = file.originalname.split(".").pop();
+// const getFileName = (file) => {
+//     const extension = file.originalname.split(".").pop();
 
-    const name = file.originalname
-        .replace(/\.[^/.]+$/, "")
-        .replace(/[^a-zA-Z0-9_-]/g, "_");
+//     const name = file.originalname
+//         .replace(/\.[^/.]+$/, "")
+//         .replace(/[^a-zA-Z0-9_-]/g, "_");
 
-    return `${name}.${extension}`;
+//     return `${name}.${extension}`;
+// };
+
+// Generate Cloudinary-compatible filename
+const getFileName = (file, resourceType) => {
+    const { name, ext } = path.parse(file.originalname);
+
+    const safeName = name.replace(
+        /[^a-zA-Z0-9_-]/g,
+        "_"
+    );
+
+    if (!safeName) {
+        throw new Error("Invalid file name");
+    }
+
+    // Raw files require their original extension
+    if (resourceType === "raw") {
+        return `${safeName}${ext.toLowerCase()}`;
+    }
+
+    // Images and videos must not include extensions
+    return safeName;
 };
 
 export const uploadToCloudinary = (file, options = {}) => {
@@ -30,6 +53,7 @@ export const uploadToCloudinary = (file, options = {}) => {
     } = options;
 
     const detectedResourceType = getResourceType(file.mimetype);
+    const finalResourceType = resourceType || detectedResourceType;
 
     return new Promise((resolve, reject) => {
 
@@ -37,9 +61,13 @@ export const uploadToCloudinary = (file, options = {}) => {
             {
                 folder,
                 resource_type: resourceType || detectedResourceType,
-                public_id: getFileName(file),
-                use_filename: true,
-                unique_filename: true,
+                // public_id: getFileName(file),
+                public_id: getFileName(
+                    file,
+                    finalResourceType
+                ),
+                // use_filename: true,
+                // unique_filename: true,
             },
 
             (error, result) => {
