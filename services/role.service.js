@@ -56,18 +56,8 @@ async function deleteRole(roleId) {
 }
 
 async function getManagerByDepartSt(stId, deptId) {
-    const employees = await Employee.find({ station: stId, department: deptId })
-        .populate("role", "name");
-    if (employees.length <= 0) {
-        const error = new Error("There is no any manager of this department.");
-        error.statusCode = 404;
-        throw error;
-    }
-
-    const managers = employees.filter((e) =>
-        e.role.name.toLowerCase().includes('manager')
-    );
-
+    const employees = await Employee.find().select('name').populate('role', 'name');
+    const managers = employees;
     return { managers };
 }
 

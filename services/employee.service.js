@@ -30,7 +30,7 @@ export const add = async (data, session) => {
   ]);
 
   if (employeeFind) {
-    throw new ErrorResponse("This employee already exist.", 419);
+    throw new ErrorResponse("Employee already exists. Please check the CNIC or email address.", 419);
   }
   if (!company) {
     throw new ErrorResponse("This company doesn't exist.", 404);
