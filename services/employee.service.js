@@ -70,6 +70,11 @@ export const update = async (employeeId, data, session = false) => {
   // WLZ4HM?c@Ydq@w
 
   // if employeeFind.role.toString() !== data.role.toString()
+
+  if (data.manager === '') {
+    data.manager = null;
+  }
+
   employeeFind.set(data);
   await employeeFind.save();
 
