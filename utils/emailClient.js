@@ -364,4 +364,159 @@ export const sendEvaluationApprovedEmail = async ({
   });
 };
 
+export const sendEmployeeLoginEmail = async (receiverEmail) => {
+  try {
+    const info = await transporter.sendMail({
+      from: `"HRM" <${process.env.EMAIL}>`,
+      to: receiverEmail,
+      subject: "HRM - Employee Login Instructions",
+      text: `
+Hello,
+
+Welcome to HRM!
+
+Please follow the instructions below to log in to your HRM account.
+
+LOGIN INSTRUCTIONS:
+
+1. Enter your official company-provided email address in the Email field.
+2. Your CNIC number will be used as your temporary password.
+3. Enter your CNIC number WITHOUT dashes (-).
+4. Once successfully logged in, please change your password immediately.
+
+HOW TO CHANGE YOUR PASSWORD:
+
+1. After logging in, go to the top-right corner of the screen.
+2. Click on your name or avatar displayed there.
+3. The Profile Settings page will open.
+4. Scroll down the Profile Settings page.
+5. You will find the Change Password option there.
+6. Use this option to set your new password.
+
+IMPORTANT NOTICE:
+
+- Use only your official company-provided email address.
+- Enter your CNIC number without dashes (-) as your temporary password.
+- Change your password immediately after your first login.
+- Never share your password with anyone.
+
+If you face any issues while logging in, please contact the HR Department.
+
+Regards,
+HR Department
+Praetorian - BNS
+      `,
+      html: `
+        <div style="font-family: Arial, sans-serif; color: #333; line-height: 1.7; max-width: 600px; margin: 0 auto;">
+
+          <h2 style="color: #123456;">
+            Welcome to HRM!
+          </h2>
+
+          <p>Hello,</p>
+
+          <p>
+            Welcome to the Human Resource Management System.
+            Please follow the instructions below to access your HRM account.
+          </p>
+
+          <h3 style="color: #123456;">
+            Login Instructions
+          </h3>
+
+          <ol>
+            <li>
+              Enter your <strong>official company-provided email address</strong>
+              in the Email field.
+            </li>
+
+            <li>
+              Your <strong>CNIC number</strong> will be used as your temporary password.
+            </li>
+
+            <li>
+              Enter your CNIC number <strong>WITHOUT dashes (-)</strong>.
+            </li>
+
+            <li>
+              After successfully logging in, please
+              <strong>change your password immediately</strong>.
+            </li>
+          </ol>
+
+          <h3 style="color: #123456;">
+            How to Change Your Password
+          </h3>
+
+          <ol>
+            <li>
+              After logging in, go to the <strong>top-right corner</strong>
+              of the screen.
+            </li>
+
+            <li>
+              Click on your <strong>name or avatar</strong> displayed there.
+            </li>
+
+            <li>
+              The <strong>Profile Settings</strong> page will open.
+            </li>
+
+            <li>
+              Scroll down the Profile Settings page.
+            </li>
+
+            <li>
+              You will find the <strong>Change Password</strong> option there.
+            </li>
+
+            <li>
+              Use this option to set your new password.
+            </li>
+          </ol>
+
+          <div style="background-color: #fff8e5; border-left: 4px solid #e6a700; padding: 12px 16px; margin: 20px 0;">
+
+            <h3 style="margin-top: 0; color: #8a6200;">
+              Important Notice
+            </h3>
+
+            <ul style="padding-left: 20px; margin-bottom: 0;">
+              <li>Use only your official company-provided email address.</li>
+              <li>Your CNIC number is your temporary password.</li>
+              <li>Enter your CNIC number without dashes (-).</li>
+              <li>Change your password immediately after your first login.</li>
+              <li>Never share your password with anyone.</li>
+            </ul>
+
+          </div>
+
+          <p>
+            If you face any issues while logging in, please contact the HR Department.
+          </p>
+
+          <br />
+
+          <p>
+            Regards,<br />
+            <strong>HR Department</strong><br />
+            Praetorian-BNS
+          </p>
+
+        </div>
+      `,
+    });
+
+    console.log("Employee login email sent successfully!");
+    console.log("Message ID:", info.messageId);
+    console.log("Recipient:", receiverEmail);
+
+    return info;
+
+  } catch (error) {
+    console.error("Employee login email failed:", error);
+    throw error;
+  }
+};
+
 export default transporter;

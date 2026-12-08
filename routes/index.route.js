@@ -8,6 +8,7 @@ import userRoutes from "./user.route.js";
 import roleRoutes from "./role.route.js";
 import userPermissionRoutes from "./userPermission.routes.js";
 import payrollRoutes from "./payroll.routes.js";
+import emailRoutes from "./email.routes.js";
 
 const router = Router();
 
@@ -20,5 +21,6 @@ router.use("/user", userRoutes);
 router.use("/role", roleRoutes);
 router.use("/user-permissions", userPermissionRoutes);
 router.use("/payroll", payrollRoutes);
+// router.use("/v1/email", emailRoutes);
 
 export default router;
