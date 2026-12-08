@@ -11,7 +11,7 @@ const jobDescriptionSchema = new mongoose.Schema(
     responsibilities: {
       type: String,
       trim: true,
-      maxlength: [10000, "Job description cannot exceed 10000 characters"],
+      maxlength: [20000, "Job description cannot exceed 10000 characters"],
       // required: true,
     },
     effectiveDate: {

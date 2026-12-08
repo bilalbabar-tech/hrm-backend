@@ -166,7 +166,8 @@ export const getEmployeeByManager = async (employeeId) => {
   }
 
   const result = await Employee.find({
-    manager: employeeId
+    manager: employeeId,
+    workingStatus: "permanent"
   })
     .populate("department")
     .populate("manager")
@@ -412,7 +413,7 @@ export const addEvaluation = async (data, eveluatorId, session = false) => {
   const employeeId = data.employeeId;
 
   const [employee, evaluator] = await Promise.all([
-    Employee.findById(employeeId).select('salaryHistory manager company station'),
+    Employee.findById(employeeId).select('email salaryHistory manager company station'),
     Employee.findById(eveluatorId).select('name')
   ]);
 

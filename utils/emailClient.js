@@ -348,6 +348,7 @@ export const sendEvaluationApprovedEmail = async ({
   });
 
   const cc = [
+    process.env.EVALUATION_CC_1,
     process.env.EVALUATION_CC_2,
   ].filter(Boolean);
 
