@@ -400,6 +400,7 @@ export const salary = async (data, updatedById, session = false) => {
     remarks: data.remarks,
     updatedBy: updatedById,
   });
+  // employee.salary = data.newSalary;
 
   await employee.save();
 
