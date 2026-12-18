@@ -167,7 +167,7 @@ export const getEmployeeByManager = async (employeeId) => {
 
   const result = await Employee.find({
     manager: employeeId,
-    workingStatus: "permanent"
+    workingStatus: { $in: ["permanent", "contract"] }
   })
     .populate("department")
     .populate("manager")
